@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07050f">
+<title>Commander Life has moved</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  :root { color-scheme:dark; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; }
+  body { background:radial-gradient(90% 90% at 50% 40%, #1d1240, #0b0718 60%, #05030b); color:#f3eeff;
+    font:16px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; display:flex; align-items:center; justify-content:center;
+    padding:max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); text-align:center; }
+  .card { width:min(440px, 100%); }
+  .orb { width:64px; height:64px; margin:0 auto 14px; border-radius:50%; border:2px solid #b48cff;
+    box-shadow:0 0 18px rgba(180,140,255,.7), inset 0 0 14px rgba(180,140,255,.5); display:grid; place-items:center; font-size:26px; }
+  h1 { margin:0 0 6px; font-size:22px; font-weight:700; letter-spacing:.01em; }
+  .addr { display:inline-block; margin:4px 0 14px; padding:6px 14px; border-radius:20px; border:1px solid rgba(180,140,255,.5);
+    color:#e4d6ff; font-weight:600; letter-spacing:.02em; text-shadow:0 0 10px rgba(180,140,255,.6); }
+  p { margin:0 0 14px; color:#cfc4ea; font-size:15px; }
+  .go { display:block; width:100%; padding:14px 18px; border-radius:14px; border:0; text-decoration:none; font:inherit; font-weight:700; font-size:17px;
+    color:#0b0718; background:linear-gradient(180deg,#d8c2ff,#a77cff); box-shadow:0 0 22px rgba(167,124,255,.55); }
+  .go:active { transform:scale(.98); }
+  .small { margin:12px 0 0; font-size:13px; color:#a99cc8; }
+  .stay { display:inline-block; margin-top:14px; padding:8px 10px; color:#a99cc8; font-size:14px; text-decoration:underline; text-underline-offset:3px; }
+  @media (max-height:420px) { .orb { display:none; } p { margin-bottom:10px; } .addr { margin-bottom:10px; } .go { padding:11px 18px; } }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="orb" aria-hidden="true">&#10022;</div>
+  <h1>Commander Life has a new home</h1>
+  <div class="addr">alpacasoft.cl/commander</div>
+  <p>Same app, new address. Your theme, settings and current game come with you.</p>
+  <a class="go" id="go" href="https://alpacasoft.cl/commander/" target="_blank" rel="noopener">Open the new version</a>
+  <div class="small">There, add it to your home screen again; then you can remove this old one.</div>
+  <a class="stay" href="app.html">Not now, use this copy</a>
+</div>
+<script>
+(() => {
+  const NEW = 'https://alpacasoft.cl/commander/';
+  // carry the saved settings and game over in the link; the new app stores them and tidies the link
+  const link = () => {
+    let s = null, g = null;
+    try { s = localStorage.getItem('commander-settings-v1'); g = localStorage.getItem('commander-life-v1'); } catch (e) {}
+    return s || g ? NEW + '#move=' + encodeURIComponent(JSON.stringify({ s, g })) : NEW;
+  };
+  const go = document.getElementById('go');
+  const refresh = () => { go.href = link(); };
+  refresh(); go.addEventListener('pointerdown', refresh); go.addEventListener('focus', refresh);
+  // opened in a normal browser tab (not the installed app) with internet: just go
+  const installed = (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches)) || navigator.standalone;
+  if (!installed && navigator.onLine !== false) location.replace(link());
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); }</script>
+</body>
+</html>
