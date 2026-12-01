@@ -1155,6 +1155,16 @@
 </div>
 
 <script>
+// ---- moving from the old address (alpacaqr.com/commander): the old copy opens this one with its saved settings and game in the
+// link (#move=...). Store them here, then tidy the link so a reload doesn't import them again. ----
+(() => {
+  const h = location.hash; if (h.indexOf('#move=') !== 0) return;
+  try { const d = JSON.parse(decodeURIComponent(h.slice(6)));
+    if (d && typeof d.s === 'string') { JSON.parse(d.s); localStorage.setItem('commander-settings-v1', d.s); }
+    if (d && typeof d.g === 'string') { JSON.parse(d.g); localStorage.setItem('commander-life-v1', d.g); }
+  } catch (e) {}
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+})();
 const BLAZE_AT = 100;   // Alchemy easter egg (the philosopher's stone): at this much life (or more) that seat turns to gold
 const START = 40, LETHAL = 21, LOW = 10, POISON_LETHAL = 10;   // 10 poison counters kill (when the option is on)
 // neon pastel pool. Every new game deals 4 of these to the seats at random.
@@ -1438,8 +1448,8 @@ function syncBoard(board, html) {
 // (Android's nav/status bars sliding in over the fullscreen app). See --appW/--appH in the CSS.
 const appSize = { o:'', w:0, h:0 };
 // ---- version in the settings footer, plus a note when a newer version has downloaded in the background ----
-const APP_VERSION = 'v1.0.0';                 // release label, MAJOR.MINOR.PATCH (same as VERSION in sw.js): patch = fixes, minor = new feature/theme, major = overhaul
-const APP_BUILD = 81;                       // running package count (same as BUILD in sw.js), shown small in the About card
+const APP_VERSION = 'v1.0.1';                 // release label, MAJOR.MINOR.PATCH (same as VERSION in sw.js): patch = fixes, minor = new feature/theme, major = overhaul
+const APP_BUILD = 82;                       // running package count (same as BUILD in sw.js), shown small in the About card
 function showVersion(ready) {
   const el = document.getElementById('ver'); if (!el) return;
   el.innerHTML = `<i>${APP_VERSION}</i>` + (ready && ready !== APP_VERSION ? ` <i>&middot;</i> <b>${ready} ready, reopen to update</b>` : '');
