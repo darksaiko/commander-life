@@ -200,6 +200,12 @@
     border:1px solid rgba(255,215,166,.7); box-shadow:0 0 12px rgba(255,215,166,.25);
     opacity:0; transition:opacity .2s, transform .2s; }
   #hint.show { opacity:1; transform:translate(-50%,0); }
+  /* settings cue: a small gear badge on the C button's corner (hold C = settings) */
+  #cbtn::after { content:""; position:absolute; right:-2px; bottom:-2px; width:15px; height:15px; border-radius:50%; pointer-events:none;
+    background:var(--bg); box-shadow:0 0 0 1.2px currentColor; }
+  #cbtn::before { content:""; position:absolute; right:1px; bottom:1px; width:9px; height:9px; z-index:1; pointer-events:none; background:currentColor;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M19.26 9.75 L22.41 10.00 L22.41 14.00 L19.26 14.25 L18.72 15.55 L20.78 17.94 L17.94 20.78 L15.55 18.72 L14.25 19.26 L14.00 22.41 L10.00 22.41 L9.75 19.26 L8.45 18.72 L6.06 20.78 L3.22 17.94 L5.28 15.55 L4.74 14.25 L1.59 14.00 L1.59 10.00 L4.74 9.75 L5.28 8.45 L3.22 6.06 L6.06 3.22 L8.45 5.28 L9.75 4.74 L10.00 1.59 L14.00 1.59 L14.25 4.74 L15.55 5.28 L17.94 3.22 L20.78 6.06 L18.72 8.45Z M15.4 12A3.4 3.4 0 1 0 8.6 12A3.4 3.4 0 1 0 15.4 12Z'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M19.26 9.75 L22.41 10.00 L22.41 14.00 L19.26 14.25 L18.72 15.55 L20.78 17.94 L17.94 20.78 L15.55 18.72 L14.25 19.26 L14.00 22.41 L10.00 22.41 L9.75 19.26 L8.45 18.72 L6.06 20.78 L3.22 17.94 L5.28 15.55 L4.74 14.25 L1.59 14.00 L1.59 10.00 L4.74 9.75 L5.28 8.45 L3.22 6.06 L6.06 3.22 L8.45 5.28 L9.75 4.74 L10.00 1.59 L14.00 1.59 L14.25 4.74 L15.55 5.28 L17.94 3.22 L20.78 6.06 L18.72 8.45Z M15.4 12A3.4 3.4 0 1 0 8.6 12A3.4 3.4 0 1 0 15.4 12Z'/%3E%3C/svg%3E") center/contain no-repeat; }
+  html[data-theme="pixel"] #cbtn::after { border-radius:0; box-shadow:0 0 0 2px currentColor; }
   #center button.on { background:rgba(255,215,166,.22); color:#fff; box-shadow:0 0 16px rgba(255,215,166,.55); }
 
   @media (max-height:360px) {      /* short screens: slimmer center pill */
@@ -885,6 +891,69 @@
   html[data-theme="fire"] body.dealing .panel { animation:deal .75s cubic-bezier(.2,.9,.3,1.15) both; animation-delay:calc(var(--n) * 110ms); }
 
 
+  /* ================= theme: Christmas (night-blue panels, a string of fairy lights in each seat's colour, slow snowfall) ================= */
+  html[data-theme="xmas"]{ --bg:#06101a; --ink:#fff8ee; --peach:#ffd9a0; --yellow:#ffd36a;
+     --sh-bg:#0c1c2a; --sh-ink:#f4f1ea; --sh-line:rgba(255,214,150,.45); --sh-acc:#ffc861; --sh-sep:rgba(255,214,150,.18); --sh-glow:rgba(255,200,120,.14); --sh-r:14px; color-scheme:dark; }
+  html[data-theme="xmas"] body { background:radial-gradient(120% 80% at 50% -10%, #17324c, #0a1724 55%, #050b12); }
+  html[data-theme="xmas"] .panel { border-radius:16px; border:1.5px solid rgba(var(--rgb),.5);
+    background:radial-gradient(70% 55% at 50% 50%, rgba(255,196,120,.10), rgba(255,196,120,0) 70%), linear-gradient(180deg, var(--c), var(--d));
+    box-shadow:0 0 16px rgba(var(--rgb),.16), inset 0 0 0 1px rgba(0,0,0,.5); }
+  html[data-theme="xmas"] .panel::before { border-color:rgba(255,230,190,.12); }
+  html[data-theme="xmas"] .panel::after { box-shadow:inset 0 -26px 40px -24px rgba(var(--rgb),.45); }
+  html[data-theme="xmas"] .spark, html[data-theme="xmas"] .halo, html[data-theme="xmas"] .shine { display:none; }
+  .xfx { display:none; }
+  html[data-theme="xmas"] .xfx { display:block; position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; border-radius:14.5px; }
+  html[data-theme="xmas"] .xglow { position:absolute; left:15%; right:15%; top:18%; bottom:18%; border-radius:50%; will-change:opacity;
+    background:radial-gradient(closest-side, rgba(255,200,120,.22), rgba(255,170,90,.07) 60%, rgba(255,170,90,0)); animation:xglow 5s ease-in-out infinite; animation-delay:calc(var(--n) * -1.3s - var(--ph)); }
+  @keyframes xglow { 0%,100% { opacity:.6; } 50% { opacity:1; } }
+  /* snow: two painted layers (near and far), each two tiles tall, sliding down by one tile per loop */
+  html[data-theme="xmas"] .xsn i { position:absolute; left:-40px; right:-40px; top:-240px; bottom:0; background-size:240px 240px; will-change:transform;
+    animation:xsnow 18s linear infinite; animation-delay:calc(var(--n) * -3.1s - var(--ph)); opacity:.6; }
+  html[data-theme="xmas"] .xsn i.far { top:-160px; background-size:160px 160px; animation-name:xsnowf; animation-duration:22s; opacity:.4; }
+  @keyframes xsnow  { from { transform:translate(0,0); } to { transform:translate(-24px,240px); } }
+  @keyframes xsnowf { from { transform:translate(0,0); } to { transform:translate(-12px,160px); } }
+  html[data-theme="xmas"] .xdr { position:absolute; left:-2%; width:104%; bottom:0; height:9%; min-height:22px; }
+  html[data-theme="xmas"] .xdr path { fill:url(#xdrg); }
+  /* the string of lights along the far edge */
+  html[data-theme="xmas"] .xlt { position:absolute; left:0; right:0; top:0; height:46px; }
+  html[data-theme="xmas"] .xlt svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  html[data-theme="xmas"] .xlt path { fill:none; stroke:#1c2a22; stroke-width:1.6; vector-effect:non-scaling-stroke; }
+  html[data-theme="xmas"] .xb { position:absolute; width:8px; height:12px; margin-left:-4px; border-radius:45% 45% 50% 50% / 35% 35% 65% 65%; background:rgb(var(--rgb));
+    box-shadow:inset -1.5px -2px 0 rgba(0,0,0,.25); }
+  html[data-theme="xmas"] .xb::before { content:""; position:absolute; left:2px; top:-3px; width:4px; height:3.5px; border-radius:1px; background:#5d6a62; }
+  html[data-theme="xmas"] .xg { position:absolute; inset:-10px 0 -14px; will-change:opacity; animation:xtw 2.8s ease-in-out infinite; animation-delay:calc(var(--n) * -.9s - var(--ph)); }
+  html[data-theme="xmas"] .xg.b { animation-delay:calc(var(--n) * -.9s - var(--ph) - 1.4s); }
+  @keyframes xtw { 0%,100% { opacity:.3; } 50% { opacity:1; } }
+  html[data-theme="xmas"] .life .num { color:#fff8ee; text-shadow:0 0 6px rgba(255,236,200,.75), 0 0 20px rgba(255,190,110,.45), 0 0 34px rgba(var(--rgb),.3); }
+  html[data-theme="xmas"] .pop { animation:apop .45s cubic-bezier(.2,.9,.3,1.2); }
+  html[data-theme="xmas"] .panel.low .life .num { color:#ffc0b0; }
+  html[data-theme="xmas"] .panel.dead { filter:none; border-color:#26323a; background:linear-gradient(180deg,#0d141a,#080c10); box-shadow:none; }
+  html[data-theme="xmas"] .panel.dead .xg, html[data-theme="xmas"] .panel.dead .xglow { display:none; }
+  html[data-theme="xmas"] .panel.dead .xb { background:#39434a; }
+  html[data-theme="xmas"] .panel.dead .life .num { color:#66737c; text-shadow:none; }
+  html[data-theme="xmas"] .skull { font-size:0; top:auto; bottom:22%; left:0; right:0; transform:none; animation:none; opacity:1; text-align:center; }
+  html[data-theme="xmas"] .skull::after { content:"LIGHTS OUT"; display:inline-block; font:700 11px/1 system-ui,sans-serif; letter-spacing:.3em; text-indent:.3em; color:#73828c; }
+  html[data-theme="xmas"] .big { font-size:0; color:#fff3e0; }
+  html[data-theme="xmas"] .big::before { border:1.5px solid rgba(var(--rgb),.75); background:rgba(6,14,22,.55); box-shadow:0 0 12px rgba(var(--rgb),.3); }
+  html[data-theme="xmas"] .big:active::before { transform:scale(.9); background:rgba(var(--rgb),.22); box-shadow:0 0 20px rgba(var(--rgb),.7); }
+  html[data-theme="xmas"] .big::after { content:""; position:absolute; left:50%; top:50%; width:16px; height:16px; margin:-8px 0 0 -8px; pointer-events:none;
+    background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat; }
+  html[data-theme="xmas"] .big[data-d="1"]::after { background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat, linear-gradient(currentColor,currentColor) center/2px 100% no-repeat; }
+  html[data-theme="xmas"] .seat { background:rgba(0,0,0,.3); border:1px solid rgba(var(--ocrgb),.5); border-radius:12px; }
+  html[data-theme="xmas"] .seat.me { background:transparent; border-color:transparent; }
+  html[data-theme="xmas"] .seat button { color:#fff3e0; border:1.2px solid rgba(var(--ocrgb),.7); background:rgba(6,14,22,.6); box-shadow:none; }
+  html[data-theme="xmas"] .seat .n, html[data-theme="xmas"] .seat .heart { color:#fff8ee; text-shadow:0 0 10px rgba(255,200,120,.45); }
+  html[data-theme="xmas"] .pbtn { border-color:rgba(255,214,150,.55); color:#ffd9a0; }
+  html[data-theme="xmas"] .pbtn.on { background:rgba(255,200,110,.22); color:#fff; box-shadow:0 0 10px rgba(255,200,110,.45); }
+  html[data-theme="xmas"] .delta.up { color:#ffe2a0; text-shadow:0 0 12px rgba(255,200,110,.8); }
+  html[data-theme="xmas"] .delta.down { color:#9fd0ff; text-shadow:0 0 12px rgba(120,180,255,.75); }
+  html[data-theme="xmas"] .panel.final { border-color:#ffd36a; box-shadow:0 0 30px rgba(255,200,100,.5); }
+  html[data-theme="xmas"] #center { background:linear-gradient(#132a3e,#08131e); border:1.5px solid rgba(255,214,150,.55); border-radius:40px; padding:5px; box-shadow:0 0 22px rgba(255,200,120,.18), 0 0 0 5px #06101a; }
+  html[data-theme="xmas"] #center button { color:#fff3e0; border-color:rgba(255,214,150,.45); background:rgba(6,14,22,.7); box-shadow:none; }
+  html[data-theme="xmas"] #center button.on { background:rgba(255,200,110,.25); color:#fff; border-color:#ffc861; box-shadow:0 0 14px rgba(255,200,110,.5); }
+  html[data-theme="xmas"] #hint { background:#0c1c2a; color:#f4f1ea; border-color:rgba(255,214,150,.55); }
+  html[data-theme="xmas"] body.dealing .panel { animation:deal .75s cubic-bezier(.2,.9,.3,1.15) both; animation-delay:calc(var(--n) * 110ms); }
+
   /* ===== Worldfire easter egg: everyone at 1 life ===== */
   html[data-theme="fire"][data-worldfire] .fls { height:96%; }
   @media (orientation:portrait) { html[data-theme="fire"][data-worldfire] .fls { height:72%; } }
@@ -1424,16 +1493,48 @@ function fireFlare(el, up) {             // a life change: the flames leap up (g
 const alchemyFx = (i, burst) => `<div class="afx${burst}" aria-hidden="true" style="--ph:${(performance.now() / 1000).toFixed(2)}s"><span class="aglow"></span><span class="abeam"></span>`
   + `<svg class="ar ra" viewBox="0 0 200 200">${ALCH.a}</svg><svg class="ar rb" viewBox="0 0 200 200">${ALCH.B[0]}</svg><svg class="ar rc" viewBox="0 0 200 200">${ALCH.c}</svg>`
   + `<svg class="asig" viewBox="0 0 24 24">${PAL[i].sig || ''}</svg><i class="af"></i><i class="ab"></i><i class="asp" style="${ALCH.sparks}"></i></div>`;
+// ---- Christmas: a sagging string of fairy lights in the seat's colour (two glow layers that twinkle in turn), a slow two-layer
+// snowfall and a soft drift along the bottom. Everything painted; only opacity/transform animate. ----
+const XMAS = (() => {
+  const xs = [7.1, 21.4, 35.7, 50, 64.3, 78.6, 92.9], H = 46;
+  const ys = xs.map(x => { const t = (x % 50) / 50; return 5 + 52 * t * (1 - t); });   // on the wire M0 5 Q25 31 50 5 Q75 31 100 5
+  const bulbs = xs.map((x, k) => `<span class="xb" style="left:${x}%;top:${(ys[k] + 2).toFixed(1)}px"></span>`).join('');
+  const glow = odd => xs.map((x, k) => k % 2 === odd ? null : `radial-gradient(circle 16px at ${x}% ${(ys[k] + 17).toFixed(1)}px, rgba(255,255,255,.95) 0, rgba(var(--rgb),.9) 3px, rgba(var(--rgb),.35) 7px, rgba(var(--rgb),0) 16px)`).filter(Boolean).join(',');
+  // snowflakes: one six-armed flake drawn once, stamped around a square tile at random sizes and angles, as an SVG image
+  const arm = 'M0 0V-10M0-5.2L-2.8-8M0-5.2L2.8-8M0-8.2L-1.5-9.7M0-8.2L1.5-9.7';
+  const flakes = (seed, T, n, sMin, sMax, w) => { let s = seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; let u = '';
+    for (let k = 0; k < n; k++) { const sc = (sMin + r() * (sMax - sMin)) / 20, m = sc * 11 + 1;
+      u += `<use xlink:href="#f" transform="translate(${(m + r() * (T - 2 * m)).toFixed(1)} ${((k + .2 + r() * .6) * T / n).toFixed(1)}) rotate(${Math.round(r() * 60)}) scale(${sc.toFixed(2)})"/>`; }
+    const g = [0, 60, 120, 180, 240, 300].map(d => `<path transform="rotate(${d})" d="${arm}"/>`).join('');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${T}" height="${T}"><defs><g id="f" fill="none" stroke="#fff" stroke-width="${w}" stroke-linecap="round">${g}</g></defs>${u}</svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`; };
+  return { bulbs, a:glow(0), b:glow(1), near:flakes(7, 240, 4, 13, 22, 1.5), far:flakes(29, 160, 5, 6, 10, 1.9) };
+})();
+const xmasFx = () => `<div class="xfx" aria-hidden="true" style="--ph:${(performance.now() / 1000).toFixed(2)}s"><span class="xglow"></span>`
+  + `<span class="xsn"><i class="far" style='background-image:${XMAS.far}'></i><i style='background-image:${XMAS.near}'></i></span>`
+  + `<svg class="xdr" viewBox="0 0 200 20" preserveAspectRatio="none"><defs><linearGradient id="xdrg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef6ff" stop-opacity=".22"/><stop offset="1" stop-color="#eef6ff" stop-opacity=".06"/></linearGradient></defs>`
+  + `<path d="M0 9C20 3 38 4 58 8S96 15 118 9 160 2 178 6 196 10 200 8V20H0Z"/></svg>`
+  + `<span class="xlt"><span class="xg a" style="background-image:${XMAS.a}"></span><span class="xg b" style="background-image:${XMAS.b}"></span>`
+  + `<svg viewBox="0 0 100 46" preserveAspectRatio="none"><path d="M0 5Q25 31 50 5Q75 31 100 5"/></svg>${XMAS.bulbs}</span></div>`;
+function xmasTwinkle(el, up) {            // a life change: the bulbs flash in turn (gain) or sag and flicker (loss)
+  if (settings.calm) return;
+  const lt = el.querySelector('.xfx .xlt'); if (!lt || !lt.animate) return;
+  if (up) { const [a, b] = lt.querySelectorAll('.xg');
+    a.animate([{ opacity:1, filter:'none' }, { opacity:1 }, { opacity:.3 }], { duration:520, easing:'ease-out' });
+    b.animate([{ opacity:.2 }, { opacity:1, offset:.35 }, { opacity:.3 }], { duration:700, easing:'ease-out' });
+    lt.animate([{ transform:'scale(1)' }, { transform:'scale(1.06)', offset:.3 }, { transform:'scale(1)' }], { duration:600, easing:'ease-out' }); }
+  else lt.animate([{ opacity:1 }, { opacity:.2, offset:.15 }, { opacity:.75, offset:.3 }, { opacity:.25, offset:.45 }, { opacity:1 }], { duration:700, easing:'linear' });
+}
 // Luma redraws the board without touching each panel's running neon scene: the panel element and its .lfx stay, everything else
 // in the panel is swapped for the freshly built version. (Used for every full redraw once the scenes exist, e.g. each commander-damage tap.)
 // each theme's running background layer, kept alive when the board is redrawn (see syncBoard)
-const SCENE_OF = { luma:'.lfx', alchemy:'.afx', fire:'.ffx', void:'.vfx', studio:'.eqfx', forest:'.ofx' };
+const SCENE_OF = { luma:'.lfx', alchemy:'.afx', fire:'.ffx', void:'.vfx', studio:'.eqfx', forest:'.ofx', xmas:'.xfx' };
 let panelSig = [];                          // the markup each panel was last drawn from (emptied whenever the board changes some other way)
 function syncBoard(board, html) {
   const tmp = document.createElement('div'); tmp.innerHTML = html;
   board.querySelectorAll('.delta').forEach(d => d.remove());   // paintDeltas() draws the running totals again
   [...board.children].forEach((pn, i) => {
-    const nw = tmp.children[i], fx = pn.querySelector(':scope > .lfx, :scope > .afx, :scope > .ffx, :scope > .vfx, :scope > .eqfx, :scope > .ofx'), slot = nw.querySelector(':scope > .lfxslot');
+    const nw = tmp.children[i], fx = pn.querySelector(':scope > .lfx, :scope > .afx, :scope > .ffx, :scope > .vfx, :scope > .eqfx, :scope > .ofx, :scope > .xfx'), slot = nw.querySelector(':scope > .lfxslot');
     const b = slot ? (slot.dataset.b || '').trim() : '', sig = nw.outerHTML;
     if (panelSig[i] === sig && !b) return;                    // this panel would come out exactly the same: don't touch it
     panelSig[i] = sig;
@@ -1448,8 +1549,8 @@ function syncBoard(board, html) {
 // (Android's nav/status bars sliding in over the fullscreen app). See --appW/--appH in the CSS.
 const appSize = { o:'', w:0, h:0 };
 // ---- version in the settings footer, plus a note when a newer version has downloaded in the background ----
-const APP_VERSION = 'v1.0.1';                 // release label, MAJOR.MINOR.PATCH (same as VERSION in sw.js): patch = fixes, minor = new feature/theme, major = overhaul
-const APP_BUILD = 82;                       // running package count (same as BUILD in sw.js), shown small in the About card
+const APP_VERSION = 'v1.1.0';                 // release label, MAJOR.MINOR.PATCH (same as VERSION in sw.js): patch = fixes, minor = new feature/theme, major = overhaul
+const APP_BUILD = 84;                       // running package count (same as BUILD in sw.js), shown small in the About card
 function showVersion(ready) {
   const el = document.getElementById('ver'); if (!el) return;
   el.innerHTML = `<i>${APP_VERSION}</i>` + (ready && ready !== APP_VERSION ? ` <i>&middot;</i> <b>${ready} ready, reopen to update</b>` : '');
@@ -1568,6 +1669,7 @@ function patchBoard(deadNow) {
         if (settings.theme === 'alchemy' && prev) fireBurst(el, s.life[i] > prev.life[i]);
         if (settings.theme === 'luma' && prev) firePulse(el, s.life[i] > prev.life[i]);
         if (settings.theme === 'fire' && prev) fireFlare(el, s.life[i] > prev.life[i]);
+        if (settings.theme === 'xmas' && prev) xmasTwinkle(el, s.life[i] > prev.life[i]);
       }
       // the little poison badge under the life total
       const badge = pBadge(i), old = life.querySelector('.pbadge');
@@ -1716,7 +1818,7 @@ function render() {
       }).join('');
       body = `<div class="seats">${seats}</div>`;
     }
-    return `<div class="${cls}" data-i="${i}" style="--n:${i};--c:${p.c};--d:${p.d};--acc:${p.acc};--rgb:${p.rgb}"><span class="veil"></span><span class="shine"></span>${settings.theme === 'luma' ? `<span class="lfxslot" data-b="${s.c ? '' : lifePop.includes('pup') ? ' pu' : lifePop.includes('pdn') ? ' pd' : ''}"></span>` : ''}${settings.theme === 'void' ? (keepScene ? SLOT : voidFx(i)) : ''}${settings.theme === 'studio' ? (keepScene ? SLOT : studioFx(i)) + `<i class="led" aria-hidden="true">${ledHtml(i)}</i>` : ''}${settings.theme === 'forest' ? (keepScene ? SLOT : forestFx()) : ''}${settings.theme === 'fire' ? (keepScene ? '<span class="lfxslot" data-b=""></span>' : fireFx(i)) : ''}${settings.theme === 'alchemy' ? (keepScene ? `<span class="lfxslot" data-b="${s.c ? '' : lifePop.includes('pup') ? ' bu' : lifePop.includes('pdn') ? ' bd' : ''}"></span>` : alchemyFx(i, s.c ? '' : lifePop.includes('pup') ? ' bu' : lifePop.includes('pdn') ? ' bd' : '')) : ''}<span class="spark t">&#10022;</span><span class="spark b">&#10022;</span>${dead ? '<div class="skull">&#9760;</div>' : ''}${champShow && champ === i ? champMarkup() : ''}${body}</div>`;
+    return `<div class="${cls}" data-i="${i}" style="--n:${i};--c:${p.c};--d:${p.d};--acc:${p.acc};--rgb:${p.rgb}"><span class="veil"></span><span class="shine"></span>${settings.theme === 'luma' ? `<span class="lfxslot" data-b="${s.c ? '' : lifePop.includes('pup') ? ' pu' : lifePop.includes('pdn') ? ' pd' : ''}"></span>` : ''}${settings.theme === 'void' ? (keepScene ? SLOT : voidFx(i)) : ''}${settings.theme === 'studio' ? (keepScene ? SLOT : studioFx(i)) + `<i class="led" aria-hidden="true">${ledHtml(i)}</i>` : ''}${settings.theme === 'forest' ? (keepScene ? SLOT : forestFx()) : ''}${settings.theme === 'xmas' ? (keepScene ? SLOT : xmasFx()) : ''}${settings.theme === 'fire' ? (keepScene ? '<span class="lfxslot" data-b=""></span>' : fireFx(i)) : ''}${settings.theme === 'alchemy' ? (keepScene ? `<span class="lfxslot" data-b="${s.c ? '' : lifePop.includes('pup') ? ' bu' : lifePop.includes('pdn') ? ' bd' : ''}"></span>` : alchemyFx(i, s.c ? '' : lifePop.includes('pup') ? ' bu' : lifePop.includes('pdn') ? ' bd' : '')) : ''}<span class="spark t">&#10022;</span><span class="spark b">&#10022;</span>${dead ? '<div class="skull">&#9760;</div>' : ''}${champShow && champ === i ? champMarkup() : ''}${body}</div>`;
   }).join('');
   if (keepScene) syncBoard(board, boardHtml); else { board.innerHTML = boardHtml; panelSig = []; } }
   if (settings.theme === 'luma' && !keepScene) fillScene();
@@ -1820,7 +1922,7 @@ function startEgg() {
 const RESET_MS = 1000;
 const resetBtn = document.getElementById('reset'), hintEl = document.getElementById('hint');
 let resetTimer = null, hintTimer = null, resetX = 0, resetY = 0, resetDownAt = 0;
-function showHint() { hintEl.classList.add('show'); clearTimeout(hintTimer); hintTimer = setTimeout(() => hintEl.classList.remove('show'), 1400); }
+function showHint() { hintEl.textContent = 'Hold to reset'; hintEl.classList.add('show'); clearTimeout(hintTimer); hintTimer = setTimeout(() => hintEl.classList.remove('show'), 1400); }
 function stopReset() { clearTimeout(resetTimer); resetTimer = null; resetBtn.classList.remove('holding'); }
 resetBtn.addEventListener('pointerdown', e => {
   if (spinning) return;
@@ -1859,6 +1961,7 @@ function audio() {
 function chip(a, freq, t, len, peak) {      // one square-wave beep with a quick fade, softened by a low-pass filter
   if (settings.theme === 'luma') return lumaVoice(a, freq, t, len, peak);
   if (settings.theme === 'alchemy') return alchemyVoice(a, freq, t, len, peak);
+  if (settings.theme === 'xmas') return xmasVoice(a, freq, t, len, peak);
   const o = a.createOscillator(), g = a.createGain(), lp = a.createBiquadFilter();
   o.type = theme().wave; peak = Math.min(.5, peak * theme().gain); o.frequency.value = freq; lp.type = 'lowpass'; lp.frequency.value = 5000;
   g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + .002); g.gain.exponentialRampToValueAtTime(.0001, t + len);
@@ -1994,7 +2097,59 @@ const ALCHEMY_SFX = {
   // the philosopher's stone: a low swell, then a bright run of bells climbing out of it
   blaze:   [[0, 0, 1.4, .2], [73.4, 0, 2.0, .42], [110, .2, 1.8, .32], [587.3, .3, 1.3, .22], [740, .42, 1.3, .22], [880, .54, 1.3, .22], [1174.7, .66, 1.4, .22], [1480, .78, 1.6, .22], [1760, .9, 1.8, .22], [2349.3, 1.02, 2.6, .22]]
 };
-const SKIN_SFX = () => settings.theme === 'pixel' ? PIXEL_SFX : settings.theme === 'studio' ? STUDIO_SFX : settings.theme === 'luma' ? LUMA_SFX : settings.theme === 'alchemy' ? ALCHEMY_SFX : null;
+
+// Christmas: a music box / celesta. Each note is a soft sine with a bright 2nd and 3rd harmonic that fade fast (the "tink"), plus a
+// slightly detuned twin for shimmer, through a short sparkly echo. Noise in a sound becomes sleigh bells.
+function xmasBus(a) {
+  if (a._xmas) return a._xmas;
+  const input = a.createGain(), dl = a.createDelay(1), fb = a.createGain(), hp = a.createBiquadFilter(), wet = a.createGain();
+  dl.delayTime.value = .17; fb.gain.value = .3; hp.type = 'highpass'; hp.frequency.value = 500; wet.gain.value = .26;
+  input.connect(a.destination); input.connect(dl); dl.connect(hp); hp.connect(fb); fb.connect(dl); hp.connect(wet); wet.connect(a.destination);
+  return (a._xmas = input);
+}
+function xmasVoice(a, freq, t, len, peak) {
+  const bus = xmasBus(a), d = Math.max(len, .35), blip = len <= .06;
+  peak = Math.min(.5, peak) * .5;
+  const tone = (f, pk, dur) => {
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(.0002, pk), t + .003); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(blip ? a.destination : bus); o.start(t); o.stop(t + dur + .03);
+  };
+  if (blip) { tone(freq, peak, .09); tone(freq * 2, peak * .3, .05); return; }
+  tone(freq, peak, d + .4);
+  tone(freq * 1.004, peak * .35, d + .3);
+  tone(freq * 2, peak * .32, Math.min(d, .5));
+  tone(freq * 3, peak * .12, Math.min(d, .18));
+}
+function sleigh(a, t, len, peak) {        // sleigh bells: a shaken cluster of tiny high bells
+  const bus = xmasBus(a), n = Math.max(2, Math.round(len / .06));
+  for (let k = 0; k < n; k++) {
+    const tt = t + k * .06 + Math.random() * .015, pk = Math.min(.5, peak) * (k % 2 ? .45 : .7) * (1 - k / (n + 2));
+    [5274, 6272, 7040, 7902].forEach((f, j) => {
+      const o = a.createOscillator(), g = a.createGain();
+      o.type = 'sine'; o.frequency.value = f * (1 + (Math.random() - .5) * .02);
+      g.gain.setValueAtTime(.0001, tt); g.gain.setValueAtTime(.0001, tt + j * .004); g.gain.exponentialRampToValueAtTime(pk * .22, tt + j * .004 + .002); g.gain.exponentialRampToValueAtTime(.0001, tt + j * .004 + .07);
+      o.connect(g); g.connect(bus); o.start(tt); o.stop(tt + .12);
+    });
+  }
+}
+// E5 E5 E5... "Jingle Bells" (1857, public domain) for the big moments
+const E5 = 659.3, G5 = 783.99, C5 = 523.25, D5 = 587.3;
+const XMAS_SFX = {
+  up:      [[783.99, 0, .5, .28], [1046.5, .07, .8, .28]],                                   // G5 to C6, a bright little bell
+  down:    [[880, 0, .45, .26], [659.3, .07, .7, .26]],
+  up10:    [[0, 0, .45, .24], [E5, 0, .2, .28], [E5, .14, .2, .28], [E5, .28, .7, .3]],              // jingle bells
+  down10:  [[1046.5, 0, .3, .26], [880, .08, .3, .26], [783.99, .16, .3, .26], [659.3, .24, .3, .26], [523.25, .32, .9, .28]],
+  cmdHit:  [[261.6, 0, 1.1, .42], [196, .08, 1.4, .4]],                                    // a heavy church-bell toll
+  cmdUndo: [[783.99, 0, .4, .24], [987.8, .07, .6, .24]],
+  toxic:   [[311.1, 0, .4, .3], [293.7, .09, .4, .3], [277.2, .18, .7, .32]],                // a sour, sinking carol
+  cleanse: [[1568, 0, .5, .2], [2093, .06, .9, .2]],
+  die:     [[1046.5, 0, .3, .28], [783.99, .12, .3, .28], [659.3, .24, .3, .28], [523.25, .36, .35, .3], [392, .5, .4, .32], [261.6, .66, 1.4, .36]],   // the lights go out
+  win:     [[0, 1.45, .9, .22], [E5, 1.45, .2, .3], [E5, 1.6, .2, .3], [E5, 1.75, .45, .3], [E5, 2.05, .2, .3], [E5, 2.2, .2, .3], [E5, 2.35, .45, .3],
+            [E5, 2.65, .2, .3], [G5, 2.8, .2, .3], [C5, 2.95, .25, .3], [D5, 3.1, .25, .3], [E5, 3.25, 1.4, .34], [261.6, 3.25, 1.6, .26], [392, 3.25, 1.6, .22], [0, 3.25, 1.0, .24]]
+};
+const SKIN_SFX = () => settings.theme === 'xmas' ? XMAS_SFX : ( settings.theme === 'pixel' ? PIXEL_SFX : settings.theme === 'studio' ? STUDIO_SFX : settings.theme === 'luma' ? LUMA_SFX : settings.theme === 'alchemy' ? ALCHEMY_SFX : null);
 function noise(a, t, len, peak) {
   const n = Math.max(1, Math.floor(a.sampleRate * len)), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
   for (let k = 0; k < n; k++) d[k] = Math.random() * 2 - 1;
@@ -2007,7 +2162,7 @@ function sfx(kind, a = out()) {
   if (!a) return;
   try {
     const t = a.currentTime, skin = SKIN_SFX(), set = (skin && skin[kind]) || SFX[kind] || [];
-    set.forEach(([f, dt, len = .06, pk = .26]) => f ? chip(a, f, t + dt, len, pk) : noise(a, t + dt, len, pk));
+    set.forEach(([f, dt, len = .06, pk = .26]) => f ? chip(a, f, t + dt, len, pk) : settings.theme === 'xmas' ? sleigh(a, t + dt, len, pk) : noise(a, t + dt, len, pk));
   } catch (e) {}
 }
 function wipe(a = out()) {                // reset: a quick falling "power-down" run, the opposite of the landing arpeggio
@@ -2157,6 +2312,15 @@ const THEMES = {
     { acc:'#ffd23a', rgb:'255,210,58',  c:'#2a1006', d:'#130602' },   // yellow
     { acc:'#2fe0d0', rgb:'47,224,208',  c:'#22080a', d:'#100304' },   // teal flame
     { acc:'#ff4fc8', rgb:'255,79,200',  c:'#26070f', d:'#110306' } ] },// magenta flame
+  xmas: { label:'Christmas', meta:'#06101a', wave:'sine', gain:1, pool:[    // fairy-light bulb colours (index order must match POOL hues); night-blue panels for everyone
+    { acc:'#ff4d4d', rgb:'255,77,77',   c:'#10283a', d:'#07131d' },   // red bulb
+    { acc:'#7cc6ff', rgb:'124,198,255', c:'#10283a', d:'#07131d' },   // ice blue
+    { acc:'#46d884', rgb:'70,216,132',  c:'#10283a', d:'#07131d' },   // pine green
+    { acc:'#bd8cff', rgb:'189,140,255', c:'#10283a', d:'#07131d' },   // plum
+    { acc:'#ffc24a', rgb:'255,194,74',  c:'#10283a', d:'#07131d' },   // gold
+    { acc:'#bde35a', rgb:'189,227,90',  c:'#10283a', d:'#07131d' },   // holly lime
+    { acc:'#5fe2d6', rgb:'95,226,214',  c:'#10283a', d:'#07131d' },   // frost teal
+    { acc:'#ff7cbc', rgb:'255,124,188', c:'#10283a', d:'#07131d' } ] },// candy pink
   pixel:  { label:'8-bit',  meta:'#0a0a14', wave:'square',   gain:.9,   pool:[
     { acc:'#ff9aa2', rgb:'255,154,162', c:'#c8323c', d:'#8e1f2a' },
     { acc:'#8fc1ff', rgb:'143,193,255', c:'#2f63d8', d:'#1b3a8c' },
@@ -2167,10 +2331,15 @@ const THEMES = {
     { acc:'#9cf5ff', rgb:'156,245,255', c:'#22b5c4', d:'#12707a' },
     { acc:'#ffa8d9', rgb:'255,168,217', c:'#d94fa0', d:'#8e2c66' } ] }
 };
-const settings = { theme:'luma', sound:true, partners:false, calm:false, poison:false, players:4, cmdMode:'received' };
+// Seasonal themes only show up in the list during their season. Christmas: December 1 to January 6 (Reyes).
+// Out of season, anyone still on it goes back to the theme they had before.
+const SEASONAL = { xmas: d => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6) };
+const inSeason = k => !SEASONAL[k] || SEASONAL[k](new Date());
+const settings = { theme:'luma', prevTheme:'luma', sound:true, partners:false, calm:false, poison:false, players:4, cmdMode:'received' };
 try {
   const x = JSON.parse(localStorage.getItem(SKEY));
-  if (x && THEMES[x.theme]) settings.theme = x.theme;
+  if (x && THEMES[x.prevTheme] && !SEASONAL[x.prevTheme]) settings.prevTheme = x.prevTheme;
+  if (x && THEMES[x.theme]) settings.theme = inSeason(x.theme) ? x.theme : settings.prevTheme;
   if (x && x.sound === false) settings.sound = false;
   if (x && x.partners === true) settings.partners = true;
   if (x && x.calm === true) settings.calm = true;
@@ -2205,13 +2374,13 @@ function nudgeNumbers() {
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { nudgeKey = ''; nudgeNumbers(); });
 
 const setEl = document.getElementById('settings'), themeSel = document.getElementById('themeSel'), soundBtn = document.getElementById('soundBtn');
-themeSel.innerHTML = Object.keys(THEMES).map(k => `<option value="${k}">${THEMES[k].label}</option>`).join('');
+themeSel.innerHTML = Object.keys(THEMES).filter(inSeason).sort((a, b) => !!SEASONAL[b] - !!SEASONAL[a]).map(k => `<option value="${k}">${THEMES[k].label}</option>`).join('');
 const partnerBtn = document.getElementById('partnerBtn'), calmBtn = document.getElementById('calmBtn'), poisonBtn = document.getElementById('poisonBtn');
 function syncSettingsUI() { document.querySelectorAll('#cmdSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === settings.cmdMode))); document.querySelectorAll('#playersSeg button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === settings.players))); themeSel.value = settings.theme; soundBtn.setAttribute('aria-checked', String(settings.sound)); partnerBtn.setAttribute('aria-checked', String(settings.partners)); calmBtn.setAttribute('aria-checked', String(settings.calm)); poisonBtn.setAttribute('aria-checked', String(settings.poison)); }
 let setOpenedAt = 0;
-function openSettings() { syncSettingsUI(); setEl.classList.add('open'); setEl.setAttribute('aria-hidden', 'false'); setOpenedAt = Date.now(); }
+function openSettings() { tipDone(); syncSettingsUI(); setEl.classList.add('open'); setEl.setAttribute('aria-hidden', 'false'); setOpenedAt = Date.now(); }
 function closeSettings() { setEl.classList.remove('open'); setEl.setAttribute('aria-hidden', 'true'); }
-themeSel.addEventListener('change', () => { settings.theme = themeSel.value; saveSettings(); applyTheme(); render(); });
+themeSel.addEventListener('change', () => { if (!SEASONAL[settings.theme]) settings.prevTheme = settings.theme; settings.theme = themeSel.value; saveSettings(); applyTheme(); render(); });
 soundBtn.addEventListener('click', () => {
   settings.sound = !settings.sound; saveSettings(); syncSettingsUI();
   if (settings.sound) sfx('up');                         // a little blip to show it is on (we are inside a touch, so audio can start)
@@ -2356,6 +2525,20 @@ cBtn.addEventListener('pointerdown', () => {
   cTimer = setTimeout(() => { cTimer = null; cLong = true; cStop(); if (navigator.vibrate) navigator.vibrate(15); openSettings(); }, 600);
 });
 ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => cBtn.addEventListener(t, () => { clearTimeout(cTimer); cTimer = null; cStop(); }));
+
+// First launches: a short tip under the pill ("Hold C for settings"), up to 3 times, never again once settings has been opened.
+const TIPKEY = 'commander-tip-v1';
+function tipDone() { try { localStorage.setItem(TIPKEY, '9'); } catch (e) {} }
+(() => {
+  let n = 0; try { n = +localStorage.getItem(TIPKEY) || 0; } catch (e) { return; }
+  if (n >= 3) return;
+  try { localStorage.setItem(TIPKEY, String(n + 1)); } catch (e) {}
+  setTimeout(() => {
+    if (setEl.classList.contains('open') || hintEl.classList.contains('show')) return;
+    hintEl.textContent = 'Hold C for settings'; hintEl.classList.add('show');
+    clearTimeout(hintTimer); hintTimer = setTimeout(() => hintEl.classList.remove('show'), 4200);
+  }, 1400);
+})();
 
 // Keep the screen on while the app is open (Screen Wake Lock). It is released by the browser whenever the app
 // goes to the background, so ask for it again when we come back. Needs HTTPS; quietly does nothing if unsupported.
