@@ -910,8 +910,11 @@
   html[data-theme="xmas"] .xsn i { position:absolute; left:-40px; right:-40px; top:-240px; bottom:0; background-size:240px 240px; will-change:transform;
     animation:xsnow 18s linear infinite; animation-delay:calc(var(--n) * -3.1s - var(--ph)); opacity:.6; }
   html[data-theme="xmas"] .xsn i.far { top:-160px; background-size:160px 160px; animation-name:xsnowf; animation-duration:22s; opacity:.4; }
-  @keyframes xsnow  { from { transform:translate(0,0); } to { transform:translate(-24px,240px); } }
-  @keyframes xsnowf { from { transform:translate(0,0); } to { transform:translate(-12px,160px); } }
+  /* the fall moves exactly one tile down, so the loop is seamless; the sideways drift is a separate gentle sway on the wrapper */
+  @keyframes xsnow  { from { transform:translateY(0); } to { transform:translateY(240px); } }
+  @keyframes xsnowf { from { transform:translateY(0); } to { transform:translateY(160px); } }
+  html[data-theme="xmas"] .xsn { position:absolute; inset:0; will-change:transform; animation:xsway 7s ease-in-out infinite alternate; animation-delay:calc(var(--n) * -1.7s - var(--ph)); }
+  @keyframes xsway { from { transform:translateX(-12px); } to { transform:translateX(12px); } }
   html[data-theme="xmas"] .xdr { position:absolute; left:-2%; width:104%; bottom:0; height:9%; min-height:22px; }
   html[data-theme="xmas"] .xdr path { fill:url(#xdrg); }
   /* the string of lights along the far edge */
@@ -1549,8 +1552,8 @@ function syncBoard(board, html) {
 // (Android's nav/status bars sliding in over the fullscreen app). See --appW/--appH in the CSS.
 const appSize = { o:'', w:0, h:0 };
 // ---- version in the settings footer, plus a note when a newer version has downloaded in the background ----
-const APP_VERSION = 'v1.1.0';                 // release label, MAJOR.MINOR.PATCH (same as VERSION in sw.js): patch = fixes, minor = new feature/theme, major = overhaul
-const APP_BUILD = 84;                       // running package count (same as BUILD in sw.js), shown small in the About card
+const APP_VERSION = 'v1.1.1';                 // release label, MAJOR.MINOR.PATCH (same as VERSION in sw.js): patch = fixes, minor = new feature/theme, major = overhaul
+const APP_BUILD = 85;                       // running package count (same as BUILD in sw.js), shown small in the About card
 function showVersion(ready) {
   const el = document.getElementById('ver'); if (!el) return;
   el.innerHTML = `<i>${APP_VERSION}</i>` + (ready && ready !== APP_VERSION ? ` <i>&middot;</i> <b>${ready} ready, reopen to update</b>` : '');

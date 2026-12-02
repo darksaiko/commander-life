@@ -1,7 +1,7 @@
 // Commander Life service worker: caches the app so it opens with no internet.
 // When you upload a new version of the app, change VERSION (MAJOR.MINOR.PATCH) and BUILD so phones pick it up.
-const VERSION = 'v1.1.0';
-const BUILD = 84;
+const VERSION = 'v1.1.1';
+const BUILD = 85;
 const CACHE = 'commander-life-' + VERSION + '-b' + BUILD;
 const DOOM_CACHE = 'commander-doom-v4';   // bump this name whenever the doom/ files change
 const FILES = [
