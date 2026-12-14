@@ -1552,8 +1552,8 @@ function syncBoard(board, html) {
 // (Android's nav/status bars sliding in over the fullscreen app). See --appW/--appH in the CSS.
 const appSize = { o:'', w:0, h:0 };
 // ---- version in the settings footer, plus a note when a newer version has downloaded in the background ----
-const APP_VERSION = 'v1.1.1';                 // release label, MAJOR.MINOR.PATCH (same as VERSION in sw.js): patch = fixes, minor = new feature/theme, major = overhaul
-const APP_BUILD = 85;                       // running package count (same as BUILD in sw.js), shown small in the About card
+const APP_VERSION = 'v1.1.2';                 // release label, MAJOR.MINOR.PATCH (same as VERSION in sw.js): patch = fixes, minor = new feature/theme, major = overhaul
+const APP_BUILD = 86;                       // running package count (same as BUILD in sw.js), shown small in the About card
 function showVersion(ready) {
   const el = document.getElementById('ver'); if (!el) return;
   el.innerHTML = `<i>${APP_VERSION}</i>` + (ready && ready !== APP_VERSION ? ` <i>&middot;</i> <b>${ready} ready, reopen to update</b>` : '');
@@ -1584,7 +1584,19 @@ function lockAppSize() {
   document.documentElement.style.setProperty('--appH', h + 'px');
 }
 lockAppSize();
-window.addEventListener('resize', lockAppSize);
+// iPhones (older iOS especially) can report the old size in the first resize after turning, and then never send another one,
+// which left the board drawn at the portrait size. So after any resize or turn, measure again a few times as the phone settles.
+let settleTimers = [];
+function settleAppSize() {
+  lockAppSize();
+  settleTimers.forEach(clearTimeout);
+  settleTimers = [150, 450, 1000].map(t => setTimeout(lockAppSize, t));
+}
+window.addEventListener('resize', settleAppSize);
+window.addEventListener('orientationchange', settleAppSize);
+window.addEventListener('pageshow', settleAppSize);
+if (window.visualViewport) visualViewport.addEventListener('resize', settleAppSize);
+settleAppSize();
 let sceneToken = 0;
 function fillScene() {
   const my = ++sceneToken; let k = 0;
