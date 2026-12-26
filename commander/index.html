@@ -1295,13 +1295,13 @@ const HIST_MAX = 20, HIST_MERGE_MS = 1300;   // entries kept; changes closer tog
 function fresh() {
   return { c:false, life:COLORS.map(()=>START), cmd:COLORS.map(()=>COLORS.map(()=>[0,0])),
            partner:COLORS.map(()=>false), sel:COLORS.map(()=>COLORS.map(()=>0)),
-           poison:COLORS.map(()=>0), p:false, pal:drawColors(), hist:[] };      // new game = new random colours; hist = the undo log
+           poison:COLORS.map(()=>0), p:false, pal:drawColors(), hist:[], rot:0 };      // new game = new random colours; hist = the undo log; rot = which seats sit out (see activeSeats)
 }
 // accepts older saved games too (where damage was a single number per opponent)
 function normalize(x) {
   const f = fresh();
   if (!x || !Array.isArray(x.life) || x.life.length !== COLORS.length) return f;
-  f.c = !!x.c; f.life = x.life.map(v => v|0);
+  f.c = !!x.c; f.life = x.life.map(v => v|0); f.rot = (x.rot | 0) & 3;
   f.p = !!x.p && !f.c; if (Array.isArray(x.poison) && x.poison.length === COLORS.length) f.poison = x.poison.map(v => Math.max(0, v|0));
   (x.cmd || []).forEach((row, i) => (row || []).forEach((v, j) => {
     if (f.cmd[i] && f.cmd[i][j]) f.cmd[i][j] = Array.isArray(v) ? [v[0]|0, v[1]|0] : [v|0, 0];
@@ -1324,8 +1324,17 @@ try { s = normalize(JSON.parse(localStorage.getItem(KEY))); } catch(e){}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e){} }
 
 // the damage numbers player i can currently see for opponent j (one, or two if j has a partner)
-const ACTIVE = { 2:[0,3], 3:[0,1,2], 4:[0,1,2,3] };
-const empty = i => !(ACTIVE[settings.players] || ACTIVE[4]).includes(i);   // seats that are not playing (set in the hidden settings menu)
+// Seats that play, for the player count set in settings. Seats: 0 top-left, 1 top-right, 2 bottom-left, 3 bottom-right.
+// Every new game turns the table one step (s.rot): with 3 players the empty seat moves clockwise round the board
+// (bottom-right, bottom-left, top-left, top-right), and with 2 players the pair swaps between the two diagonals.
+const CLOCKWISE = [0, 1, 3, 2];
+function activeSeats() {
+  const n = settings.players, r = s.rot | 0;
+  if (n === 3) { const out = CLOCKWISE[(2 + r) % 4]; return [0, 1, 2, 3].filter(i => i !== out); }
+  if (n === 2) return r % 2 ? [1, 2] : [0, 3];
+  return [0, 1, 2, 3];
+}
+const empty = i => !activeSeats().includes(i);   // seats that are not playing
 const pOn = j => settings.partners && s.partner[j];   // partner commanders only count when the option is switched on
 const vis = (i, j) => pOn(j) ? s.cmd[i][j] : [s.cmd[i][j][0]];
 const deadAt = (life, cmd, i, poison) => !empty(i) && (life[i] <= 0 || (settings.poison && poison && poison[i] >= POISON_LETHAL) || COLORS.some((_, j) => j !== i && !empty(j) && (pOn(j) ? cmd[i][j] : [cmd[i][j][0]]).some(v => v >= LETHAL)));
@@ -1552,8 +1561,8 @@ function syncBoard(board, html) {
 // (Android's nav/status bars sliding in over the fullscreen app). See --appW/--appH in the CSS.
 const appSize = { o:'', w:0, h:0 };
 // ---- version in the settings footer, plus a note when a newer version has downloaded in the background ----
-const APP_VERSION = 'v1.1.2';                 // release label, MAJOR.MINOR.PATCH (same as VERSION in sw.js): patch = fixes, minor = new feature/theme, major = overhaul
-const APP_BUILD = 86;                       // running package count (same as BUILD in sw.js), shown small in the About card
+const APP_VERSION = 'v1.2.0';                 // release label, MAJOR.MINOR.PATCH (same as VERSION in sw.js): patch = fixes, minor = new feature/theme, major = overhaul
+const APP_BUILD = 87;                       // running package count (same as BUILD in sw.js), shown small in the About card
 function showVersion(ready) {
   const el = document.getElementById('ver'); if (!el) return;
   el.innerHTML = `<i>${APP_VERSION}</i>` + (ready && ready !== APP_VERSION ? ` <i>&middot;</i> <b>${ready} ready, reopen to update</b>` : '');
@@ -1952,7 +1961,7 @@ resetBtn.addEventListener('pointerdown', e => {
   }, RESET_MS);
 });
 function doReset() {
-  const c = s.c; s = fresh(); s.c = c; clearWinner(); save(); skipDeltas = true; render(); deal();
+  const c = s.c, rot = s.rot | 0; s = fresh(); s.c = c; s.rot = (rot + 1) & 3; clearWinner(); save(); skipDeltas = true; render(); deal();
   wipe();
   if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
 }
@@ -2422,7 +2431,7 @@ let askN = 0;
 const gameTouched = () => s.life.some(v => v !== START) || s.cmd.some(r => r.some(q => q.some(v => v))) || s.poison.some(v => v);
 function setPlayers(n) {       // a different table size is a new game: the old numbers would make no sense
   settings.players = n; saveSettings();
-  const c = s.c; s = fresh(); s.c = c; clearWinner(); save();
+  const c = s.c; s = fresh(); s.c = c; clearWinner(); save();     // a new table size starts from the usual layout (rot 0)
   prevDead = null; prevAlive = COLORS.length; champ = -1; champShow = false; clearTimeout(champTimer);   // no death/champion sounds for the change itself
   skipDeltas = true; wipe(); syncSettingsUI(); render(); deal();
 }
