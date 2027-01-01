@@ -1561,8 +1561,8 @@ function syncBoard(board, html) {
 // (Android's nav/status bars sliding in over the fullscreen app). See --appW/--appH in the CSS.
 const appSize = { o:'', w:0, h:0 };
 // ---- version in the settings footer, plus a note when a newer version has downloaded in the background ----
-const APP_VERSION = 'v1.2.0';                 // release label, MAJOR.MINOR.PATCH (same as VERSION in sw.js): patch = fixes, minor = new feature/theme, major = overhaul
-const APP_BUILD = 87;                       // running package count (same as BUILD in sw.js), shown small in the About card
+const APP_VERSION = 'v1.2.1';                 // release label, MAJOR.MINOR.PATCH (same as VERSION in sw.js): patch = fixes, minor = new feature/theme, major = overhaul
+const APP_BUILD = 88;                       // running package count (same as BUILD in sw.js), shown small in the About card
 function showVersion(ready) {
   const el = document.getElementById('ver'); if (!el) return;
   el.innerHTML = `<i>${APP_VERSION}</i>` + (ready && ready !== APP_VERSION ? ` <i>&middot;</i> <b>${ready} ready, reopen to update</b>` : '');
@@ -2355,9 +2355,9 @@ const THEMES = {
     { acc:'#9cf5ff', rgb:'156,245,255', c:'#22b5c4', d:'#12707a' },
     { acc:'#ffa8d9', rgb:'255,168,217', c:'#d94fa0', d:'#8e2c66' } ] }
 };
-// Seasonal themes only show up in the list during their season. Christmas: December 1 to January 6 (Reyes).
+// Seasonal themes only show up in the list during their season. Christmas: all of December, every year.
 // Out of season, anyone still on it goes back to the theme they had before.
-const SEASONAL = { xmas: d => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6) };
+const SEASONAL = { xmas: d => d.getMonth() === 11 };
 const inSeason = k => !SEASONAL[k] || SEASONAL[k](new Date());
 const settings = { theme:'luma', prevTheme:'luma', sound:true, partners:false, calm:false, poison:false, players:4, cmdMode:'received' };
 try {
