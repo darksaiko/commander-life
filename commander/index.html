@@ -1561,8 +1561,8 @@ function syncBoard(board, html) {
 // (Android's nav/status bars sliding in over the fullscreen app). See --appW/--appH in the CSS.
 const appSize = { o:'', w:0, h:0 };
 // ---- version in the settings footer, plus a note when a newer version has downloaded in the background ----
-const APP_VERSION = 'v1.2.1';                 // release label, MAJOR.MINOR.PATCH (same as VERSION in sw.js): patch = fixes, minor = new feature/theme, major = overhaul
-const APP_BUILD = 88;                       // running package count (same as BUILD in sw.js), shown small in the About card
+const APP_VERSION = 'v1.2.2';                 // release label, MAJOR.MINOR.PATCH (same as VERSION in sw.js): patch = fixes, minor = new feature/theme, major = overhaul
+const APP_BUILD = 89;                       // running package count (same as BUILD in sw.js), shown small in the About card
 function showVersion(ready) {
   const el = document.getElementById('ver'); if (!el) return;
   el.innerHTML = `<i>${APP_VERSION}</i>` + (ready && ready !== APP_VERSION ? ` <i>&middot;</i> <b>${ready} ready, reopen to update</b>` : '');
@@ -2075,7 +2075,9 @@ const LUMA_SFX = {
   down:    [[587.3, 0, .14, .3], [440, .06, .3, .3]],
   up10:    [[440, 0, .12, .3], [523.25, .07, .12, .3], [659.3, .14, .12, .3], [880, .21, .45, .32]],      // A minor arpeggio, up
   down10:  [[880, 0, .12, .3], [659.3, .07, .12, .3], [523.25, .14, .12, .3], [349.2, .21, .45, .34]],     // ...and back down to the dark F
-  cmdHit:  [[110, 0, .22, .42], [82.4, .07, .34, .42]],                                    // a heavy analog bass hit
+  // commander damage: a quick laser sweep that glides down into a falling power chord (the old pure bass hit was too low for phone speakers)
+  cmdHit:  [[0, 0, .05, .18], [880, 0, .05, .32], [587.3, .035, .05, .32], [392, .07, .05, .32],
+            [220, .105, .28, .4], [110, .105, .32, .34], [440, .105, .12, .24], [164.8, .19, .36, .4], [329.6, .19, .22, .24]],
   cmdUndo: [[392, 0, .12, .28], [587.3, .06, .3, .28]],
   toxic:   [[110, 0, .12, .38], [116.5, .08, .12, .38], [103.8, .16, .3, .4]],             // a sour, wobbling acid bass
   cleanse: [[1174.7, 0, .12, .22], [1760, .05, .35, .22]],                                 // a glassy sparkle
